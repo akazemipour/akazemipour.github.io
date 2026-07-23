@@ -60,7 +60,7 @@ Dr. Alan Mandell
 - [You find the meaning of your life in your suffering-AB](https://youtube.com/shorts/vEUEVD8sNjk?si=rVLXwmirLCfnJL1s)
 - [The truth will reveal the world to you the way it is intended to be revealed-JP](https://www.youtube.com/shorts/Kmk9eYBESKI)
 - [Your past led you to the present. Your present will lead you to your future consequentially-SHY](https://youtube.com/shorts/PaeZKrlticI?si=FUnDgoveK5ZjbjRn)
-- 
+- [Your persistence is your measure of your belief in yourself-BT](https://github.com/akazemipour/akazemipour.github.io/raw/refs/heads/master/_vids/Persistence-BT.mp4)
 
 JP: 
 > You're in a damaged structure, you're a damaged structure, you're in a damaged structure.
