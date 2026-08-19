@@ -6,6 +6,8 @@ redirect_from:
   - /home/
   - /home.html
 ---
+I'd like to become a formal thinker and an inquisitive problem solver.
 
-I'm a PhD student studying Computing Science at the University of Alberta with the specialization in Statistical Machine
-Learning. My advisor is [Mike Bowling](http://webdocs.cs.ualberta.ca/~bowling/), and I wanna (and tryna) study mathematics rigorously. My CV is [here](/pdfs/CV.pdf).
+[//]: # ([CV]&#40;/pdfs/CV.pdf&#41;.)
+
+[![Alt Text](https://img.shields.io/badge/CV-informational)](/pdfs/CV.pdf)
