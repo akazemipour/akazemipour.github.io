@@ -15,6 +15,6 @@ all. It's culturally funny for having to look into a CV to figure out what the p
 care about how a person will perform *in the future*. Perhaps it's based on the continuity and the consistency between
 the past and the future, but I don't know, every night before sleep it feels like I'm gonna reborn tomorrow
 morning starting a new life. Does life have to be continuous when I thankfully realize about my mistakes every day
-and yearn the hope of a radical change in my behavior?
+and yearn the hope of a radical change in my approach to life?
 
 [![Alt Text](https://img.shields.io/badge/CV-informational)](/pdfs/CV.pdf)
