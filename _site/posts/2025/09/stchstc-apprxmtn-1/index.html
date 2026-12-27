@@ -32,12 +32,12 @@
 <meta property="og:title" content="Stochastic Approximation Part 1">
 
 
-  <link rel="canonical" href="https://alirezakazemipour.github.io/posts/2025/09/stchstc-apprxmtn-1/">
-  <meta property="og:url" content="https://alirezakazemipour.github.io/posts/2025/09/stchstc-apprxmtn-1/">
+  <link rel="canonical" href="https://akazemipour.github.io/posts/2025/09/stchstc-apprxmtn-1/">
+  <meta property="og:url" content="https://akazemipour.github.io/posts/2025/09/stchstc-apprxmtn-1/">
 
 
 
-  <meta property="og:description" content="What struck my curiosity to investigate why $Q$-learning and SARSA converge was the realization that these methods use their estimates of action values at time step $t$ to estimate the action values at time step $t + 1$ in their updatetargets. This sounded really weired to me as though the convergence should not happen. So, I dug in and discovered the answer lies in the topic of stochastic approximation. Stochastic approximation is fairly a big topic, hence I cover itin four separate parts. In the last part I’ll turn my attention to Q-Learning and SARSA eventually.I’ll mention the assumption required to each proposition during their corresponding proofs to see where thoseassumptions were inevitably needed.Needed backgroundIn this section I’ll review some concepts needed throughout the document.">
+  <meta property="og:description" content="What struck my curiosity to investigate why $Q$-learning and SARSA converge was the realization that these methods use their estimates of action values at time step $t$ to estimate the action values at time step $t + 1$ in their update targets. This sounded really weired to me as though the convergence should not happen. So, I dug in and discovered the answer lies in the topic of stochastic approximation. Stochastic approximation is fairly a big topic, hence I cover it in four separate parts. In the last part I’ll turn my attention to Q-Learning and SARSA eventually.I’ll mention the assumption required to each proposition during their corresponding proofs to see where those assumptions were inevitably needed.Needed backgroundIn this section I’ll review some concepts needed throughout the document.">
 
 
 
@@ -66,7 +66,7 @@
       "@context" : "http://schema.org",
       "@type" : "Person",
       "name" : "Alireza Kazemipour",
-      "url" : "https://alirezakazemipour.github.io",
+      "url" : "https://akazemipour.github.io",
       "sameAs" : null
     }
   </script>
@@ -79,7 +79,7 @@
 <!-- end SEO -->
 
 
-<link href="https://alirezakazemipour.github.io/feed.xml" type="application/atom+xml" rel="alternate" title="Alireza Kazemipour Feed">
+<link href="https://akazemipour.github.io/feed.xml" type="application/atom+xml" rel="alternate" title="Alireza Kazemipour Feed">
 
 <!-- http://t.co/dKP3o1e -->
 <meta name="HandheldFriendly" content="True">
@@ -91,34 +91,34 @@
 </script>
 
 <!-- For all browsers -->
-<link rel="stylesheet" href="https://alirezakazemipour.github.io/assets/css/main.css">
+<link rel="stylesheet" href="https://akazemipour.github.io/assets/css/main.css">
 
 <meta http-equiv="cleartype" content="on">
     
 
 <!-- start custom head snippets -->
 
-<link rel="apple-touch-icon" sizes="57x57" href="https://alirezakazemipour.github.io/images/apple-touch-icon-57x57.png?v=M44lzPylqQ">
-<link rel="apple-touch-icon" sizes="60x60" href="https://alirezakazemipour.github.io/images/apple-touch-icon-60x60.png?v=M44lzPylqQ">
-<link rel="apple-touch-icon" sizes="72x72" href="https://alirezakazemipour.github.io/images/apple-touch-icon-72x72.png?v=M44lzPylqQ">
-<link rel="apple-touch-icon" sizes="76x76" href="https://alirezakazemipour.github.io/images/apple-touch-icon-76x76.png?v=M44lzPylqQ">
-<link rel="apple-touch-icon" sizes="114x114" href="https://alirezakazemipour.github.io/images/apple-touch-icon-114x114.png?v=M44lzPylqQ">
-<link rel="apple-touch-icon" sizes="120x120" href="https://alirezakazemipour.github.io/images/apple-touch-icon-120x120.png?v=M44lzPylqQ">
-<link rel="apple-touch-icon" sizes="144x144" href="https://alirezakazemipour.github.io/images/apple-touch-icon-144x144.png?v=M44lzPylqQ">
-<link rel="apple-touch-icon" sizes="152x152" href="https://alirezakazemipour.github.io/images/apple-touch-icon-152x152.png?v=M44lzPylqQ">
-<link rel="apple-touch-icon" sizes="180x180" href="https://alirezakazemipour.github.io/images/apple-touch-icon-180x180.png?v=M44lzPylqQ">
-<link rel="icon" type="image/png" href="https://alirezakazemipour.github.io/images/favicon-32x32.png?v=M44lzPylqQ" sizes="32x32">
-<link rel="icon" type="image/png" href="https://alirezakazemipour.github.io/images/android-chrome-192x192.png?v=M44lzPylqQ" sizes="192x192">
-<link rel="icon" type="image/png" href="https://alirezakazemipour.github.io/images/favicon-96x96.png?v=M44lzPylqQ" sizes="96x96">
-<link rel="icon" type="image/png" href="https://alirezakazemipour.github.io/images/favicon-16x16.png?v=M44lzPylqQ" sizes="16x16">
-<link rel="manifest" href="https://alirezakazemipour.github.io/images/manifest.json?v=M44lzPylqQ">
-<link rel="mask-icon" href="https://alirezakazemipour.github.io/images/safari-pinned-tab.svg?v=M44lzPylqQ" color="#000000">
+<link rel="apple-touch-icon" sizes="57x57" href="https://akazemipour.github.io/images/apple-touch-icon-57x57.png?v=M44lzPylqQ">
+<link rel="apple-touch-icon" sizes="60x60" href="https://akazemipour.github.io/images/apple-touch-icon-60x60.png?v=M44lzPylqQ">
+<link rel="apple-touch-icon" sizes="72x72" href="https://akazemipour.github.io/images/apple-touch-icon-72x72.png?v=M44lzPylqQ">
+<link rel="apple-touch-icon" sizes="76x76" href="https://akazemipour.github.io/images/apple-touch-icon-76x76.png?v=M44lzPylqQ">
+<link rel="apple-touch-icon" sizes="114x114" href="https://akazemipour.github.io/images/apple-touch-icon-114x114.png?v=M44lzPylqQ">
+<link rel="apple-touch-icon" sizes="120x120" href="https://akazemipour.github.io/images/apple-touch-icon-120x120.png?v=M44lzPylqQ">
+<link rel="apple-touch-icon" sizes="144x144" href="https://akazemipour.github.io/images/apple-touch-icon-144x144.png?v=M44lzPylqQ">
+<link rel="apple-touch-icon" sizes="152x152" href="https://akazemipour.github.io/images/apple-touch-icon-152x152.png?v=M44lzPylqQ">
+<link rel="apple-touch-icon" sizes="180x180" href="https://akazemipour.github.io/images/apple-touch-icon-180x180.png?v=M44lzPylqQ">
+<link rel="icon" type="image/png" href="https://akazemipour.github.io/images/favicon-32x32.png?v=M44lzPylqQ" sizes="32x32">
+<link rel="icon" type="image/png" href="https://akazemipour.github.io/images/android-chrome-192x192.png?v=M44lzPylqQ" sizes="192x192">
+<link rel="icon" type="image/png" href="https://akazemipour.github.io/images/favicon-96x96.png?v=M44lzPylqQ" sizes="96x96">
+<link rel="icon" type="image/png" href="https://akazemipour.github.io/images/favicon-16x16.png?v=M44lzPylqQ" sizes="16x16">
+<link rel="manifest" href="https://akazemipour.github.io/images/manifest.json?v=M44lzPylqQ">
+<link rel="mask-icon" href="https://akazemipour.github.io/images/safari-pinned-tab.svg?v=M44lzPylqQ" color="#000000">
 <link rel="shortcut icon" href="/images/favicon.ico?v=M44lzPylqQ">
 <meta name="msapplication-TileColor" content="#000000">
-<meta name="msapplication-TileImage" content="https://alirezakazemipour.github.io/images/mstile-144x144.png?v=M44lzPylqQ">
-<meta name="msapplication-config" content="https://alirezakazemipour.github.io/images/browserconfig.xml?v=M44lzPylqQ">
+<meta name="msapplication-TileImage" content="https://akazemipour.github.io/images/mstile-144x144.png?v=M44lzPylqQ">
+<meta name="msapplication-config" content="https://akazemipour.github.io/images/browserconfig.xml?v=M44lzPylqQ">
 <meta name="theme-color" content="#ffffff">
-<link rel="stylesheet" href="https://alirezakazemipour.github.io/assets/css/academicons.css"/>
+<link rel="stylesheet" href="https://akazemipour.github.io/assets/css/academicons.css"/>
 
 <script type="text/x-mathjax-config"> MathJax.Hub.Config({ TeX: { equationNumbers: { autoNumber: "all" } } }); </script>
 <script type="text/x-mathjax-config">
@@ -148,19 +148,19 @@
       <nav id="site-nav" class="greedy-nav">
         <button><div class="navicon"></div></button>
         <ul class="visible-links">
-          <li class="masthead__menu-item masthead__menu-item--lg"><a href="https://alirezakazemipour.github.io/">Alireza Kazemipour</a></li>
+          <li class="masthead__menu-item masthead__menu-item--lg"><a href="https://akazemipour.github.io/">Alireza Kazemipour</a></li>
           
             
-            <li class="masthead__menu-item"><a href="https://alirezakazemipour.github.io/misc/">Miscellaneous</a></li>
+            <li class="masthead__menu-item"><a href="https://akazemipour.github.io/misc/">Miscellaneous</a></li>
           
             
-            <li class="masthead__menu-item"><a href="https://alirezakazemipour.github.io/unfin/">Unfinished ideas</a></li>
+            <li class="masthead__menu-item"><a href="https://akazemipour.github.io/unfin/">Unfinished ideas</a></li>
           
             
-            <li class="masthead__menu-item"><a href="https://alirezakazemipour.github.io/crs_prjcts/">Course projects</a></li>
+            <li class="masthead__menu-item"><a href="https://akazemipour.github.io/crs_prjcts/">Course projects</a></li>
           
             
-            <li class="masthead__menu-item"><a href="https://alirezakazemipour.github.io/year-archive/">Journal</a></li>
+            <li class="masthead__menu-item"><a href="https://akazemipour.github.io/year-archive/">Journal</a></li>
           
         </ul>
         <ul class="hidden-links hidden"></ul>
@@ -182,7 +182,7 @@
 
   <article class="page wide" itemscope itemtype="http://schema.org/CreativeWork">
     <meta itemprop="headline" content="Stochastic Approximation Part 1">
-    <meta itemprop="description" content="What struck my curiosity to investigate why $Q$-learning and SARSA converge was the realization that these methods use their estimates of action values at time step $t$ to estimate the action values at time step $t + 1$ in their updatetargets. This sounded really weired to me as though the convergence should not happen. So, I dug in and discovered the answer lies in the topic of stochastic approximation. Stochastic approximation is fairly a big topic, hence I cover itin four separate parts. In the last part I’ll turn my attention to Q-Learning and SARSA eventually.I’ll mention the assumption required to each proposition during their corresponding proofs to see where thoseassumptions were inevitably needed.Needed backgroundIn this section I’ll review some concepts needed throughout the document.">
+    <meta itemprop="description" content="What struck my curiosity to investigate why $Q$-learning and SARSA converge was the realization that these methods use their estimates of action values at time step $t$ to estimate the action values at time step $t + 1$ in their update targets. This sounded really weired to me as though the convergence should not happen. So, I dug in and discovered the answer lies in the topic of stochastic approximation. Stochastic approximation is fairly a big topic, hence I cover it in four separate parts. In the last part I’ll turn my attention to Q-Learning and SARSA eventually.I’ll mention the assumption required to each proposition during their corresponding proofs to see where those assumptions were inevitably needed.Needed backgroundIn this section I’ll review some concepts needed throughout the document.">
     <meta itemprop="datePublished" content="September 07, 2025">
     
 
@@ -213,14 +213,9 @@
       
 
       <section class="page__content" itemprop="text">
-        <p>What struck my curiosity to investigate why $Q$-learning and SARSA converge was the realization that these methods use <br />
-their estimates of action values at time step $t$ to estimate the action values at time step $t + 1$ in their update<br />
-targets. This sounded really weired to me as though the convergence should not happen. So, I dug in and discovered the <br />
-answer lies in the topic of stochastic approximation. Stochastic approximation is fairly a big topic, hence I cover it<br />
-in four separate parts. In the last part I’ll turn my attention to Q-Learning and SARSA eventually.</p>
+        <p>What struck my curiosity to investigate why $Q$-learning and SARSA converge was the realization that these methods use their estimates of action values at time step $t$ to estimate the action values at time step $t + 1$ in their update targets. This sounded really weired to me as though the convergence should not happen. So, I dug in and discovered the answer lies in the topic of stochastic approximation. Stochastic approximation is fairly a big topic, hence I cover it in four separate parts. In the last part I’ll turn my attention to Q-Learning and SARSA eventually.</p>
 
-<p>I’ll mention the assumption required to each proposition during their corresponding proofs to see where those<br />
-assumptions were inevitably needed.</p>
+<p>I’ll mention the assumption required to each proposition during their corresponding proofs to see where those assumptions were inevitably needed.</p>
 
 <h1 id="needed-background">Needed background</h1>
 <p>In this section I’ll review some concepts needed throughout the document.</p>
@@ -459,7 +454,7 @@ represents the history ($\sigma$-algebra) of the algorithm until time $t$ as</p>
 
 \[r_{t + 1} = r_{t} - \gamma_t (\nabla f(r_t) + w_t),\]
 
-<p>where $s_t = -\nabla f(r_t) - w_t$, the potential function is $f$, and the expected direction of the update, assuming that $\mathbb{E}[w_t \mid \mathcal{F}_t] = 0$, is $\mathbb{E}[s_t \mid \mathcal{F}_t] = -\nabla f(r_t)$.</p>
+<p>where $s_t = -\nabla f(r_t) - w_t$, the potential function is $f$, and the expected direction of the update, assuming that $\mathbb{E}[w_t \mid \mathcal{F}_t] = 0$, is $\mathbb{E}[s_t \mid \mathcal{F}_t] = -\nabla f(r_t).$</p>
 
 <h3 id="euclidean-norm-pseudo-contractions">Euclidean norm pseudo-contractions</h3>
 <p>Recall the Robbins-Monro algorithm,
@@ -483,10 +478,13 @@ In this algorithm $f(r) = \frac 12 \lVert r - r^* \rVert^2$ is the potential fun
 <p>which means that $\mathbb{E}[s_t \mid \mathcal{F}_t]$ and $\nabla f(r_t)$ are not orthogonal, and they are in the opposite direction.</p>
 
 <hr />
-<p><strong>Proposition</strong>. Consider the algorithm $r_{t + 1} = r_t + \gamma_ts_t,$ with the potential function $f: \mathbb{R}^n \to \mathbb{R}$. Under certain assumptions that will be stated in the proof, the following holds with probability one:
-a): The sequence $f(r_t)$ converges.
-b): We have $\lim_{t \to \infty} \nabla f(r_t) = 0$.
-c): Every limit point of $r_t$ is a stationary point of $f$.</p>
+<p><strong>Proposition</strong>. Consider the algorithm $r_{t + 1} = r_t + \gamma_ts_t,$ with the potential function $f: \mathbb{R}^n \to \mathbb{R}$. Under certain assumptions that will be stated in the proof, the following holds with probability one:</p>
+
+<p>a): The sequence $f(r_t)$ converges.</p>
+
+<p>b): We have $\lim_{t \to \infty} \nabla f(r_t) = 0$.</p>
+
+<p>c): Every limit point of $r_t$ is a stationary point of $f$.</p>
 
 <hr />
 
@@ -717,7 +715,7 @@ subsequence of $\nabla f(r_t)$ and must be equal to 0, which establishes part (c
     
       
       
-      <a href="https://alirezakazemipour.github.io/tags/#learning" class="page__taxonomy-item" rel="tag">learning</a>
+      <a href="https://akazemipour.github.io/tags/#learning" class="page__taxonomy-item" rel="tag">learning</a>
     
     </span>
   </p>
@@ -734,11 +732,11 @@ subsequence of $\nabla f(r_t)$ and must be equal to 0, which establishes part (c
 
   <nav class="pagination">
     
-      <a href="https://alirezakazemipour.github.io/posts/2025/08/ltv/" class="pagination--pager" title="The law of total variance in practice
+      <a href="https://akazemipour.github.io/posts/2025/08/ltv/" class="pagination--pager" title="The law of total variance in practice
 ">Previous</a>
     
     
-      <a href="https://alirezakazemipour.github.io/posts/2025/09/dtrmnstc-mrkv-plcy/" class="pagination--pager" title="When is a deterministic optimal policy in MDPs attainable?
+      <a href="https://akazemipour.github.io/posts/2025/09/dtrmnstc-mrkv-plcy/" class="pagination--pager" title="When is a deterministic optimal policy in MDPs attainable?
 ">Next</a>
     
   </nav>
@@ -769,19 +767,19 @@ subsequence of $\nabla f(r_t)$ and must be equal to 0, which establishes part (c
     
     
     
-      <li><a href="http://github.com/alirezakazemipour"><i class="fab fa-github" aria-hidden="true"></i> GitHub</a></li>
+      <li><a href="http://github.com/akazemipour"><i class="fab fa-github" aria-hidden="true"></i> GitHub</a></li>
     
     
-    <!-- <li><a href="https://alirezakazemipour.github.io/feed.xml"><i class="fa fa-fw fa-rss-square" aria-hidden="true"></i> Feed</a></li> -->
+    <!-- <li><a href="https://akazemipour.github.io/feed.xml"><i class="fa fa-fw fa-rss-square" aria-hidden="true"></i> Feed</a></li> -->
   </ul>
 </div>
 
-<div class="page__footer-copyright">&copy; 2025 Alireza Kazemipour. Powered by <a href="http://jekyllrb.com" rel="nofollow">Jekyll</a> &amp; <a href="https://github.com/academicpages/academicpages.github.io">AcademicPages</a>, a fork of <a href="https://mademistakes.com/work/minimal-mistakes-jekyll-theme/" rel="nofollow">Minimal Mistakes</a>.</div>
+<div class="page__footer-copyright">&copy; 2026 Alireza Kazemipour. Powered by <a href="http://jekyllrb.com" rel="nofollow">Jekyll</a> &amp; <a href="https://github.com/academicpages/academicpages.github.io">AcademicPages</a>, a fork of <a href="https://mademistakes.com/work/minimal-mistakes-jekyll-theme/" rel="nofollow">Minimal Mistakes</a>.</div>
 
       </footer>
     </div>
 
-    <script src="https://alirezakazemipour.github.io/assets/js/main.min.js"></script>
+    <script src="https://akazemipour.github.io/assets/js/main.min.js"></script>
 
 
 
