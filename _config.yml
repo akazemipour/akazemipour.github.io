@@ -305,6 +305,7 @@ plugins:
   - jekyll-feed
   - jekyll-redirect-from
   - jekyll-callouts
+  - jekyll-github-alerts
 # mimic GitHub Pages with --safe
 whitelist:
   - jekyll-paginate
